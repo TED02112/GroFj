@@ -1,0 +1,59 @@
+{
+  "name": "grofj-react",
+  "version": "1.0.0",
+  "description": "Social network with React and Express — packaged as a desktop app via Electron",
+  "main": "electron/main.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node server/server.js",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "node server/server.js",
+    "launch": "node launcher.js",
+    "dist:pkg": "call package.bat",
+    "gen:icons": "node scripts/gen-icons.mjs",
+    "gen:ico": "node scripts/gen-ico.mjs",
+    "icons": "npm run gen:icons && npm run gen:ico",
+    "electron": "electron .",
+    "dist:win": "npm run build && npm run icons && electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.grofj.app",
+    "productName": "GroFj",
+    "icon": "build/icon.ico",
+    "files": [
+      "package.json",
+      "server/**/*",
+      "electron/**/*",
+      "client/dist/**/*"
+    ],
+    "extraResources": [],
+    "directories": {
+      "output": "release-electron"
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "GroFj-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^31.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multer": "^1.4.5-lts.1",
+    "selfsigned": "^2.0.1"
+  }
+}
