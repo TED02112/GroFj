@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: grofj
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: if [ ! -d client/dist ]; then npm --prefix client install && npm --prefix client run build; fi; npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HTTPS
+        value: "false"
+      - key: DATA_DIR
+        value: /var/data/data
+      - key: MEDIA_DIR
+        value: /var/data/media
+    disk:
+      name: grofj-data
+      mountPath: /var/data
+      sizeGB: 1
